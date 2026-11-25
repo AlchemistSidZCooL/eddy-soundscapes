@@ -28,10 +28,13 @@ La web sigue una filosofía de diseño minimalista de alto contraste (Dark Mode)
 ## 🔗 Enlaces Importantes
 *   **Sitio de Producción:** [eddycamusic.netlify.app](https://eddycamusic.netlify.app)
 *   **Instagram:** [@eddycamusic](https://www.instagram.com/eddycamusic/)
+*   **TikTok:** [@eddycamusic](https://www.tiktok.com/@eddycamusic)
 *   **Facebook:** [Eddy Castaño Music](https://www.facebook.com/eddycamusic/)
 *   **YouTube:** [Canal Oficial](https://www.youtube.com/@EDDYMUSICA)
 *   **Spotify:** [Eddy Castaño](https://open.spotify.com/artist/6c14Cph5lRro0lzSOiQGTS)
 *   **SoundCloud:** [Eddy Castaño](https://soundcloud.com/eddycastano)
+*   **WhatsApp Colombia:** +57 317 4937982
+*   **WhatsApp España:** +34 625 871 008
 *   **Email Comercial:** eddycamusic1@gmail.com
 
 ## 🔮 Fase 2 (Próximas Mejoras / Backlog)
