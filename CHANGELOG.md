@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.0] - 2026-11-26
+
+### Añadido (Added)
+- **Apoya al Artista:** PayPal, DolarApp y Transferencia agrupados bajo su propio título, con iconos.
+- **Redes al final:** fila de iconos (Instagram, Facebook, TikTok, YouTube, Spotify, SoundCloud) después de "Conecta".
+
 ## [1.4.0] - 2026-11-25
 
 ### Añadido (Added)
@@ -10,6 +16,11 @@ All notable changes to this project will be documented in this file.
 
 ### Eliminado (Removed)
 - **Número de España:** retirado de la web; ya no pertenece al artista.
+
+## [1.3.1] - 2026-08-11
+
+### Añadido (Added)
+- **Apoyo económico:** botones de PayPal, DolarApp (copia el cashtag) y Transferencia (copia el IBAN). Entrada registrada a posteriori a partir del historial de git.
 
 ## [1.3.0] - 2026-08-09
 

@@ -36,9 +36,15 @@ La web sigue una filosofía de diseño minimalista de alto contraste (Dark Mode)
 *   **WhatsApp (Booking):** +57 317 4937982
 *   **Email Comercial:** eddycamusic1@gmail.com
 
+## 💛 Apoya al Artista
+Sección al final de la web, dentro de "Conecta":
+*   **PayPal:** [paypal.me/eddycamusic](https://paypal.me/eddycamusic)
+*   **DolarApp:** botón que copia el cashtag al portapapeles.
+*   **Transferencia:** botón que copia el IBAN al portapapeles.
+
 ## 🔮 Fase 2 (Próximas Mejoras / Backlog)
 A la espera de retroalimentación por parte del artista, las siguientes integraciones están planificadas para aumentar la conversión B2B y el alcance:
-1.  **Monetización Directa (La Gorra Digital):** Reemplazar el `alert()` actual con enlaces reales a PayPal.me / Bizum / Stripe para donaciones.
+1.  **Monetización Directa:** PayPal.me ya está activo; DolarApp y Transferencia copian los datos al portapapeles. Pendiente evaluar Bizum / Stripe.
 2.  **Dossier / Tech Rider:** Implementar un botón de descarga para un PDF con el *stage plot*, *input list* y requisitos técnicos para salas de conciertos.
 3.  **Analíticas B2B:** Integrar Google Analytics o un píxel de rastreo ligero para conocer demografía de visitantes y evaluar la retención de promotores.
 4.  **Fechas de Gira (Touring):** Crear un componente interactivo para listar próximos conciertos y venta de entradas.

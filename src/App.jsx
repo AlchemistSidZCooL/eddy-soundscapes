@@ -1,6 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './index.css';
 import eddyProfile from './assets/eddy-profile.jpg';
+import Icon from './Icons'
+
+const SOCIALS = [
+  { name: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/eddycamusic/' },
+  { name: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/eddycamusic/' },
+  { name: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@eddycamusic' },
+  { name: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@EDDYMUSICA' },
+  { name: 'spotify', label: 'Spotify', url: 'https://open.spotify.com/artist/6c14Cph5lRro0lzSOiQGTS' },
+  { name: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/eddycastano' },
+]
 
 function App() {
   const [playing, setPlaying] = useState(true);
@@ -205,18 +215,30 @@ function App() {
                   <h2 className="section-title">Conecta</h2>
                   <div className="cta-buttons" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
                       <a href="https://wa.me/573174937982?text=Hola%20Eddy,%20vengo%20de%20tu%20web%20y%20me%20interesa%20contactarte%20para..." target="_blank" rel="noreferrer" className="btn btn-primary">Contratación</a>
-                      <a href="https://paypal.me/eddycamusic" target="_blank" rel="noreferrer" className="btn btn-secondary">PayPal</a>
-                      <a href="#" className="btn btn-secondary" onClick={(e) => {
+                      <a href="mailto:eddycamusic1@gmail.com" target="_blank" rel="noreferrer" className="btn btn-secondary">Email</a>
+                  </div>
+
+                  <h3 className="cta-subtitle">Apoya al Artista</h3>
+                  <p className="cta-note">Si te gusta mi música, puedes apoyarme con un aporte.</p>
+                  <div className="cta-buttons" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
+                      <a href="https://paypal.me/eddycamusic" target="_blank" rel="noreferrer" className="btn btn-secondary btn-icon"><Icon name="paypal" />PayPal</a>
+                      <a href="#" className="btn btn-secondary btn-icon" onClick={(e) => {
                           e.preventDefault();
                           navigator.clipboard.writeText('$eddy22');
                           alert('¡Cashtag $eddy22 copiado al portapapeles! Abre tu DolarApp y pégalo para enviarle apoyo.');
-                      }}>DolarApp</a>
-                      <a href="#" className="btn btn-secondary" onClick={(e) => {
+                      }}><Icon name="dolar" />DolarApp</a>
+                      <a href="#" className="btn btn-secondary btn-icon" onClick={(e) => {
                           e.preventDefault();
                           navigator.clipboard.writeText('LU084080000029624948');
                           alert('¡IBAN copiado al portapapeles!\n\nPara hacer la transferencia ingresa estos datos:\nBeneficiario: Bridge Building Sp. Z.o.o.\nIBAN: LU08 4080 0000 2962 4948');
-                      }}>Transferencia</a>
-                      <a href="mailto:eddycamusic1@gmail.com" target="_blank" rel="noreferrer" className="btn btn-secondary">Email</a>
+                      }}><Icon name="transfer" />Transferencia</a>
+                  </div>
+
+                  <h3 className="cta-subtitle">Sígueme</h3>
+                  <div className="social-row">
+                      {SOCIALS.map(({ name, label, url }) => (
+                          <a key={name} href={url} target="_blank" rel="noreferrer"><Icon name={name} size={24} /><span>{label}</span></a>
+                      ))}
                   </div>
               </div>
           </section>
