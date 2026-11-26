@@ -5,8 +5,11 @@ All notable changes to this project will be documented in this file.
 ## [1.4.0] - 2026-11-25
 
 ### Añadido (Added)
-- **TikTok:** enlace al perfil oficial (@eddycamusic) en la cabecera y README.
-- **WhatsApp Colombia:** botón de contratación con el número +57 317 4937982 junto al de España.
+- **TikTok:** enlace con icono al perfil oficial (@eddycamusic) en la cabecera y README.
+- **WhatsApp:** botones de contacto y contratación apuntan al número colombiano +57 317 4937982.
+
+### Eliminado (Removed)
+- **Número de España:** retirado de la web; ya no pertenece al artista.
 
 ## [1.3.0] - 2026-08-09
 
