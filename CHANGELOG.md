@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.6.0] - 2026-11-26
+
+### Añadido (Added)
+- **Galería de vídeos:** 8 vídeos del canal @EDDYMUSICA con miniaturas; el reproductor solo carga al pulsar.
+- **Medición de clics:** evento `clic` en Google Analytics para enlaces y botones (etiqueta, destino y zona), sin correos ni texto de los mensajes.
+
+### Cambiado (Changed)
+- **Biografía:** trayectoria completa unida al texto anterior. Eddy ya no figura como establecido en España: vive entre Manizales y Bogotá tras tres meses tocando en España.
+
+### Corregido (Fixed)
+- La tilde de la Ñ de "CASTAÑO" ya no se monta sobre "EDDY".
+- Se retiran los títulos erróneos "Último Lanzamiento" (era el lyric video) y "En Directo" (era el álbum completo).
+
 ## [1.5.0] - 2026-11-26
 
 ### Añadido (Added)

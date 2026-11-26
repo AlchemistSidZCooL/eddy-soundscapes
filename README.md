@@ -36,6 +36,10 @@ La web sigue una filosofía de diseño minimalista de alto contraste (Dark Mode)
 *   **WhatsApp (Booking):** +57 317 4937982
 *   **Email Comercial:** eddycamusic1@gmail.com
 
+## 🎬 Galería y medición
+*   La lista de vídeos está en `src/Gallery.jsx`.
+*   Los clics se envían a Google Analytics como evento `clic` (`src/track.js`). Para verlos por botón en los informes, crear las dimensiones personalizadas `etiqueta`, `destino` y `zona`.
+
 ## 💛 Apoya al Artista
 Sección al final de la web, dentro de "Conecta":
 *   **PayPal:** [paypal.me/eddycamusic](https://paypal.me/eddycamusic)

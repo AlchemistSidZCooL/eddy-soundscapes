@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import './index.css';
 import eddyProfile from './assets/eddy-profile.jpg';
 import Icon from './Icons'
+import Gallery from './Gallery'
+import trackClicks from './track'
 
 const SOCIALS = [
   { name: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/eddycamusic/' },
@@ -16,6 +18,8 @@ function App() {
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
   const playerRef = useRef(null);
+
+  useEffect(() => trackClicks(), []);
 
   useEffect(() => {
     if (!window.YT) {
@@ -77,6 +81,12 @@ function App() {
     }
   };
 
+  // Si el fondo tiene sonido, se silencia al reproducir un vídeo de la galería.
+  const silenciarFondo = () => {
+    playerRef.current?.mute?.();
+    setMuted(true);
+  };
+
   return (
     <>
       <div className="video-background">
@@ -123,8 +133,12 @@ function App() {
                   <h2 className="section-title">El Artista</h2>
                   <div className="bio-grid">
                       <div className="bio-text">
-                          <p style={{ fontSize: '1.2rem', lineHeight: '1.8', color: 'var(--text-primary)' }}>Originario de Colombia y establecido en España, <strong>Eddy Castaño</strong> es un cantautor y virtuoso de la guitarra que transita con absoluta maestría entre el rock alternativo y el pop contemporáneo.</p>
-                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>Con un catálogo original consolidado que incluye potentes sencillos como <i>"Me Tienes Mal"</i> y <i>"Paraíso"</i>, Eddy destaca por su fascinante dualidad en el escenario: es capaz de desatar la fuerza eléctrica del rock y, al instante siguiente, dominar la intimidad pura del formato acústico. Una propuesta musical de altísimo nivel, diseñada tanto para vibrar en grandes salas como para elevar sesiones privadas exclusivas.</p>
+                          <p style={{ fontSize: '1.2rem', lineHeight: '1.8', color: 'var(--text-primary)' }}>Músico, guitarrista, compositor y cantautor colombiano con más de 25 años de trayectoria, <strong>Eddy Castaño</strong> vuelve a Colombia después de tres meses tocando en España. Hoy vive y toca entre Manizales y Bogotá.</p>
+                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>Virtuoso de la guitarra, transita con absoluta maestría entre el rock alternativo y el pop contemporáneo. Destaca por su fascinante dualidad en el escenario: es capaz de desatar la fuerza eléctrica del rock y, al instante siguiente, dominar la intimidad pura del formato acústico. Una propuesta musical diseñada tanto para vibrar en grandes salas como para elevar sesiones privadas exclusivas.</p>
+                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>A lo largo de su carrera ha tocado con bandas regionales y nacionales, compartiendo escenario con reconocidos artistas colombianos como Adriana Lucía, Carlos Vives y Santiago Cruz, así como con la mítica banda española de rock Los Toreros Muertos en 2013.</p>
+                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>En 2015 lanzó su álbum <i>"Caminos Paralelos"</i>, un proyecto que fusiona funk, reggae, pop y blues. Su catálogo incluye sencillos como <i>"Paraíso"</i> y <i>"Me Tienes Mal"</i>, una canción de grooves funk y sonidos de inspiración retro, relanzada en 2025 en las principales plataformas digitales y presentada en 2026 con su videoclip oficial, grabado en Valencia, España.</p>
+                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>Su repertorio en español e inglés abarca la música latina, el pop, el rock, el funk y la música anglo, con una versatilidad que le permite conectar con audiencias diversas y adaptarse a una gran variedad de formatos en vivo.</p>
+                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>En 2024 residió parte del año en Panamá. En Bogotá, especialmente entre 2005 y 2010 y entre 2023 y 2025, ha estado muy activo en la escena en vivo, en bares, restaurantes y eventos, con residencias como la de <i>Cuzco Cocina Peruana</i>, en el Parque de la 93. Además, ha producido bandas sinfónicas estudiantiles y colaborado con artistas colombianos como instrumentista y vocalista.</p>
                       </div>
                       <div className="bio-image" style={{ borderRadius: '12px', overflow: 'hidden', boxShadow: '0 10px 40px rgba(0,0,0,0.5)', border: '1px solid var(--surface-border)' }}>
                           <img src={eddyProfile} alt="Eddy Castaño" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover', aspectRatio: '3/4' }} />
@@ -136,29 +150,7 @@ function App() {
           <section className="discography-section" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
               <div className="container">
                   <h2 className="section-title">Escucha</h2>
-                  <div className="music-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3rem' }}>
-                      
-                      {/* YouTube Video Embed 1 */}
-                      <div className="youtube-embed" style={{ width: '100%' }}>
-                          <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--text-primary)', marginBottom: '1.5rem', fontSize: '1.5rem', textAlign: 'center' }}>
-                              Último Lanzamiento <span style={{ color: 'var(--accent)' }}>| Me Tienes Mal</span>
-                          </h3>
-                          <div style={{ aspectRatio: '16/9', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(229, 142, 38, 0.3)', boxShadow: '0 10px 40px rgba(138, 43, 226, 0.2)' }}>
-                              <iframe width="100%" height="100%" src="https://www.youtube.com/embed/AWJFq-pVeGs?autoplay=0&rel=0&cc_load_policy=3&iv_load_policy=3" title="Eddy Castaño - Me Tienes Mal" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
-                          </div>
-                      </div>
-
-                      {/* YouTube Video Embed 2 */}
-                      <div className="youtube-embed" style={{ width: '100%' }}>
-                          <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--text-primary)', marginBottom: '1.5rem', fontSize: '1.5rem', textAlign: 'center' }}>
-                              En Directo <span style={{ color: 'var(--accent)' }}>| Sesiones</span>
-                          </h3>
-                          <div style={{ aspectRatio: '16/9', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(229, 142, 38, 0.3)', boxShadow: '0 10px 40px rgba(138, 43, 226, 0.2)' }}>
-                              <iframe width="100%" height="100%" src="https://www.youtube.com/embed/rAaXIxU1M3o?autoplay=0&rel=0&cc_load_policy=3&iv_load_policy=3" title="Eddy Castaño - Sesión en Vivo" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
-                          </div>
-                      </div>
-
-                  </div>
+                  <Gallery onPlay={silenciarFondo} />
 
                   {/* Channel Link and Streaming Platforms Links */}
                   <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
