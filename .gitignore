@@ -32,3 +32,11 @@ canciones_antiguas/
 *.mpeg
 *.xspf
 archivo_privado_ignorado/
+
+# Documentos internos (el repositorio es público)
+AUDITORIA_WEB_*.md
+INFORME_*.md
+INFORME_SESION_*.md
+LUNA_GUION_*.md
+MENSAJE_*.md
+mensaje_*.html

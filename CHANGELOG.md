@@ -2,15 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.7.0] - 2026-11-27 (publicado)
+## [1.7.1] - 2026-11-27
+
+### Mantenimiento
+- `.gitignore`: los documentos internos (informes, auditoría, guion y mensajes para Eddy) ya no se suben, porque el repositorio es público.
+- README y PENDIENTES actualizados.
+
+## [1.7.0] - 2026-11-27 (publicado, commit `4b9dd94`)
 
 ### Idea de diseño
-La web "entra como una canción": primero el nombre, nota a nota; después se traza una línea y luego aparecen el oficio y los botones. Entrada pausada y elegante para el nombre; *groove* en los detalles y el hover, inspirado en la mezcla de rock, pop, funk y formato acústico que describe la biografía. Se mantienen la estética ámbar y oscura y el vídeo de fondo.
+La web "suena" y adopta la estética del nuevo sencillo *No Queda Nada*: letra cursiva cromada, luces cian y naranja, ambiente nocturno y electropop. El nombre se forma letra a letra con un ritmo sincopado, como un *groove* de funk, y termina con un golpe final al unísono. Se mantienen el vídeo de fondo y el ámbar como acento del resto de la web. Daniel prefiere animaciones lentas y elegantes, sin rebotes.
 
 ### Añadido (Added)
-- **Portada animada (unos 3 segundos):** el nombre aparece despacio, palabra a palabra, subiendo levemente mientras se cierra el espaciado, como un título de cine (se descartaron la entrada letra a letra con rebote y el destello de color periódico); línea recta que se traza y un destello la recorre (se descartó la cuerda que vibraba); foco que sigue al ratón; luces magenta y cian; redes en círculos con onda expansiva; botón del videoclip más sutil (cristal con punto rojo, sin brillo intermitente) y botón de contacto.
+- **Portada:** el nombre en Exo 2 cursiva se forma con tres estilos que se turnan cada 8,5 s (*Barras*, *Espectro* y *Cuerdas*, ver "En prueba"); línea cian-blanco-naranja que se traza y un destello la recorre; foco que sigue al ratón; luces magenta y cian; botón del videoclip sutil (cristal con punto rojo); botón de contacto; redes en círculos con onda expansiva. Se descartaron por el camino la entrada con rebote, el título de cine palabra a palabra, la cuerda que vibraba y las primeras versiones de *Trazo*, *Espectro* y *Cuerdas*.
 - **Hover musical:** ondas de sonido bajo los enlaces, destello y rebote en botones, ecos en el botón de reproducir.
-- **Sonido:** iconos nuevos de pausa y sonido, ecualizador cuando suena burbuja "Toca aquí para escucharme" y burbujas al pasar el ratón por pausa y sonido.
+- **Sonido:** iconos nuevos de pausa y sonido, ecualizador cuando suena, burbuja "Toca aquí para escucharme" y burbujas al pasar el ratón por pausa y sonido.
 - **Ganchos y llamadas a la acción:** cifras (25+ años, 3 países, 4 formatos), palabras clave destacadas, botones "Contratar a Eddy" y "Escuchar su música", tarjeta del nuevo EP, un botón de WhatsApp por servicio y frase en "Conecta".
 - **Animaciones de scroll:** entrada en cascada, línea bajo los títulos, subrayado de palabras clave y barra de progreso (en navegadores compatibles).
 

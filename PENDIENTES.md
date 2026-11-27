@@ -1,29 +1,35 @@
 # Pendientes – Eddy Soundscapes
 
-## [x] Actualizar redes sociales / contacto (agendado 2026-11-25, hecho 2026-11-26)
-- [x] TikTok (@eddycamusic) con icono en la web
-- [x] WhatsApp colombiano +57 317 4937982 en todos los botones
-- [x] Número de España retirado (ya no pertenece a Eddy)
-- [x] README y CHANGELOG actualizados
+## Hecho
+- [x] TikTok, WhatsApp de Colombia y retirada del número de España (2026-11-25/26)
+- [x] Tilde de la Ñ, galería de vídeos, medición de clics, biografía nueva (2026-11-26)
+- [x] Estética "No Queda Nada", lanzamiento con reels, Momentos (YouTube y TikTok), título animado, controles de sonido, CTA, pie destacado (2026-11-27, publicado)
 
-## [x] Portada, galería y clics (2026-11-26) — publicado
-- [x] Tilde de la Ñ
-- [x] Galería de vídeos con títulos correctos
-- [x] Medición de clics
-- [x] Biografía actualizada (Manizales y Bogotá)
+## Decisiones de Daniel
+- [ ] Elegir el estilo del título (Barras, Espectro o Cuerdas) y dejarlo para que se forme una sola vez al cargar; hoy los tres se turnan en bucle.
+- [ ] ¿Línea y oficios de la portada después del golpe final del nombre?
 
-## [ ] Agenda para la próxima sesión
-- [ ] Vista previa al compartir: `og:url`, `og:image` absoluta 1200x630, `lang="es"`, dominio
-- [ ] Aviso de consentimiento para visitantes y página de privacidad
-- [ ] Revisar qué material interno está en el repositorio y en la web publicada
-- [ ] Portada: foto de respaldo, datos móviles y "reducir movimiento" (el vídeo se queda)
+## Esperando a Eddy
+- [ ] Revisión de fechas y nombres de la biografía
+- [ ] Confirmar PayPal, DolarApp e IBAN
+- [ ] Fotos o enlaces de Instagram para la galería de fotos
+- [ ] Fecha de estreno de "No Queda Nada" (para la cuenta regresiva) y quitar el número de España de sus redes
+
+## Luna con Eddy (modo invitado)
+- [ ] 2026-12-06 18:00: construir el modo invitado de Luna (plan en `~/CyberSid-AI/.plan/luna-modo-invitado.md`)
+- [ ] 2026-12-07 10:00: probar el código de Eddy desde otra cuenta y, si funciona, enviarle `mensaje_eddy_whatsapp.html` (local, no se sube)
+- Guion: `LUNA_GUION_EDDY.md` (local). Idea extendida a la Asociación Creando Sueños.
+
+## Auditoría pendiente (2026-11-26)
+- [ ] Aviso de consentimiento para visitantes y página de privacidad (Analytics, YouTube, Instagram, TikTok, Spotify)
+- [ ] Material interno publicado: `public/guion.html` y sus imágenes, historial del repositorio público
+- [ ] Vista previa al compartir: `og:url`, `og:image` absoluta 1200x630, `lang="es"`, dominio propio
+- [ ] Portada: foto de respaldo para datos móviles
 - [ ] Favicon ligero, robots.txt, sitemap, datos estructurados, 404, netlify.toml
-- [ ] Accesibilidad de botones y contraste; avisos al copiar DolarApp/IBAN
-- [ ] Limpieza: ESLint, `react-player` sin uso, versión de React en README
-- [ ] Próximos conciertos, contratación en "Servicios", dossier PDF, fotos en directo
-- [ ] Confirmar con Eddy PayPal, DolarApp, IBAN y perfiles sin el número antiguo
+- [ ] Accesibilidad y contraste; aviso alternativo si falla el copiado de DolarApp o IBAN
+- [ ] Limpieza: 3 errores de ESLint en `App.jsx`, `react-player` sin uso
+- [ ] Próximos conciertos, dossier PDF, fotos en directo
 
-## Ideas para próximas entregas (2026-11-27)
-- Afinar la sensación musical según comentarios de Eddy (ritmo, brillo, destello).
-- Actualizar la tarjeta del EP cuando salga "No Queda Nada" y añadirlo a la galería.
-- Ir recogiendo cambios sutiles a partir de lo que Eddy vaya pidiendo.
+## Ideas
+- Actualizar la tarjeta del EP y la galería cuando salga "No Queda Nada".
+- Ir recogiendo cambios sutiles según lo que pida Eddy.
