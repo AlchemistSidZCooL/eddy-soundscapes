@@ -1,9 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './index.css';
-import eddyProfile from './assets/eddy-profile.jpg';
 import Icon from './Icons'
 import Gallery from './Gallery'
 import trackClicks from './track'
+import Bio from './Bio'
+import Lanzamiento from './Lanzamiento'
+import Momentos from './Momentos'
+import Portada from './Portada'
+import Controles from './Controles'
+import revealOnScroll from './reveal'
+import { whatsapp } from './contacto'
 
 const SOCIALS = [
   { name: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/eddycamusic/' },
@@ -14,12 +20,20 @@ const SOCIALS = [
   { name: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/eddycastano' },
 ]
 
+const SERVICIOS = [
+  { titulo: 'Eventos Privados', texto: 'Sesiones acústicas exclusivas para terrazas, inauguraciones y eventos VIP.', boton: 'Reservar fecha', mensaje: 'Hola Eddy, vengo de tu web y quiero cotizar tu música para un evento.' },
+  { titulo: 'Clases Privadas', texto: 'Aprende guitarra y composición con un cantautor y músico de sesión. (Presencial/Online)', boton: 'Pedir clases', mensaje: 'Hola Eddy, vengo de tu web y me interesan las clases de guitarra y composición.' },
+  { titulo: 'Producción', texto: 'Grabación de guitarras y arreglos para proyectos musicales y de estudio.', boton: 'Hablar de mi proyecto', mensaje: 'Hola Eddy, vengo de tu web y quiero hablar de un proyecto de producción musical.' },
+]
+
 function App() {
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
+  const [listo, setListo] = useState(false);
   const playerRef = useRef(null);
 
   useEffect(() => trackClicks(), []);
+  useEffect(() => revealOnScroll(), []);
 
   useEffect(() => {
     if (!window.YT) {
@@ -45,6 +59,7 @@ function App() {
           },
           events: {
             onReady: (event) => {
+              setListo(true);
               event.target.playVideo();
               setTimeout(() => {
                 try {
@@ -74,6 +89,8 @@ function App() {
     if (playerRef.current && typeof playerRef.current.unMute === 'function') {
       if (muted) {
         playerRef.current.unMute();
+        playerRef.current.playVideo();
+        setPlaying(true);
       } else {
         playerRef.current.mute();
       }
@@ -96,61 +113,29 @@ function App() {
       <nav className="navbar fade-in">
           <div className="logo" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--accent)' }}>E.C</div>
           
-          <div className="media-controls" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-            <button onClick={togglePlay} aria-label={playing ? 'Pausar' : 'Play'} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-secondary)', width: '40px', height: '40px', borderRadius: '50%', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.3s ease' }}>
-              {playing ? '⏸' : '▶'}
-            </button>
-            <button onClick={toggleMute} aria-label={muted ? 'Activar Sonido' : 'Mutear'} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-secondary)', width: '40px', height: '40px', borderRadius: '50%', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.3s ease' }}>
-              {muted ? '🔈' : '🔊'}
-            </button>
-          </div>
+          <Controles listo={listo} playing={playing} muted={muted} onPlay={togglePlay} onSound={toggleMute} />
 
           <a href="https://wa.me/573174937982?text=Hola%20Eddy,%20vengo%20de%20tu%20web%20y%20me%20interesa%20contactarte%20para..." target="_blank" rel="noreferrer" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.8rem' }}>Contactar</a>
       </nav>
 
-      <header className="hero">
-          <div className="hero-content">
-              <h1 className="reveal-text">EDDY <br/> CASTAÑO</h1>
-              <p className="subtitle fade-in" style={{ letterSpacing: '0.15em', textTransform: 'uppercase', fontSize: '0.9rem', color: 'var(--accent)', textAlign: 'center' }}>Cantautor | Compositor | Live Performer</p>
-              <div className="social-links fade-in" style={{ marginTop: '1rem', gap: '1.5rem', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <a href="https://www.youtube.com/watch?v=V2aTjthmw7M" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ padding: '0.5rem 1.5rem', fontSize: '0.9rem', background: '#ff0000', color: 'white', border: 'none', boxShadow: '0 0 15px rgba(255,0,0,0.5)', textTransform: 'uppercase', fontWeight: 'bold' }}>▶ VER NUEVO VIDEOCLIP</a>
-                  <a href="https://www.instagram.com/eddycamusic/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontFamily: 'var(--font-sans)', letterSpacing: '0.1em', fontSize: '0.9rem' }}>Instagram</a>
-                  <a href="https://www.facebook.com/eddycamusic/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontFamily: 'var(--font-sans)', letterSpacing: '0.1em', fontSize: '0.9rem' }}>Facebook</a>
-                  <a href="https://www.tiktok.com/@eddycamusic" target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontFamily: 'var(--font-sans)', letterSpacing: '0.1em', fontSize: '0.9rem' }}><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style={{ marginRight: '6px', verticalAlign: '-2px' }}><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2h-3.4v13.3a2.9 2.9 0 1 1-2-2.8V9.5a6.3 6.3 0 1 0 5.4 6.3V9.3a8.2 8.2 0 0 0 4.8 1.5V7.4a4.8 4.8 0 0 1-1-.7z"/></svg>TikTok</a>
-                  <a href="https://soundcloud.com/eddycastano" target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontFamily: 'var(--font-sans)', letterSpacing: '0.1em', fontSize: '0.9rem' }}>SoundCloud</a>
-                  <a href="mailto:eddycamusic1@gmail.com" style={{ color: 'var(--accent)', textDecoration: 'none', fontFamily: 'var(--font-sans)', letterSpacing: '0.1em', fontSize: '0.9rem', fontWeight: 'bold' }}>Contacto</a>
-              </div>
-          </div>
-          <div className="scroll-indicator fade-in">
-              <span>Descubre</span>
-              <div className="line"></div>
-          </div>
-      </header>
+      <Portada redes={SOCIALS.filter(({ name }) => ['instagram', 'facebook', 'tiktok', 'soundcloud'].includes(name))} />
 
       <main>
-          <section className="about-section">
+          <Lanzamiento />
+
+          <section id="artista" className="about-section">
               <div className="container">
                   <h2 className="section-title">El Artista</h2>
-                  <div className="bio-grid">
-                      <div className="bio-text">
-                          <p style={{ fontSize: '1.2rem', lineHeight: '1.8', color: 'var(--text-primary)' }}>Músico, guitarrista, compositor y cantautor colombiano con más de 25 años de trayectoria, <strong>Eddy Castaño</strong> vuelve a Colombia después de tres meses tocando en España. Hoy vive y toca entre Manizales y Bogotá.</p>
-                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>Virtuoso de la guitarra, transita con absoluta maestría entre el rock alternativo y el pop contemporáneo. Destaca por su fascinante dualidad en el escenario: es capaz de desatar la fuerza eléctrica del rock y, al instante siguiente, dominar la intimidad pura del formato acústico. Una propuesta musical diseñada tanto para vibrar en grandes salas como para elevar sesiones privadas exclusivas.</p>
-                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>A lo largo de su carrera ha tocado con bandas regionales y nacionales, compartiendo escenario con reconocidos artistas colombianos como Adriana Lucía, Carlos Vives y Santiago Cruz, así como con la mítica banda española de rock Los Toreros Muertos en 2013.</p>
-                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>En 2015 lanzó su álbum <i>"Caminos Paralelos"</i>, un proyecto que fusiona funk, reggae, pop y blues. Su catálogo incluye sencillos como <i>"Paraíso"</i> y <i>"Me Tienes Mal"</i>, una canción de grooves funk y sonidos de inspiración retro, relanzada en 2025 en las principales plataformas digitales y presentada en 2026 con su videoclip oficial, grabado en Valencia, España.</p>
-                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>Su repertorio en español e inglés abarca la música latina, el pop, el rock, el funk y la música anglo, con una versatilidad que le permite conectar con audiencias diversas y adaptarse a una gran variedad de formatos en vivo.</p>
-                          <p style={{ lineHeight: '1.8', color: 'var(--text-secondary)' }}>En 2024 residió parte del año en Panamá. En Bogotá, especialmente entre 2005 y 2010 y entre 2023 y 2025, ha estado muy activo en la escena en vivo, en bares, restaurantes y eventos, con residencias como la de <i>Cuzco Cocina Peruana</i>, en el Parque de la 93. Además, ha producido bandas sinfónicas estudiantiles y colaborado con artistas colombianos como instrumentista y vocalista.</p>
-                      </div>
-                      <div className="bio-image" style={{ borderRadius: '12px', overflow: 'hidden', boxShadow: '0 10px 40px rgba(0,0,0,0.5)', border: '1px solid var(--surface-border)' }}>
-                          <img src={eddyProfile} alt="Eddy Castaño" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover', aspectRatio: '3/4' }} />
-                      </div>
-                  </div>
+                  <Bio />
               </div>
           </section>
 
-          <section className="discography-section" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+          <section id="escucha" className="discography-section">
               <div className="container">
                   <h2 className="section-title">Escucha</h2>
                   <Gallery onPlay={silenciarFondo} />
+
+                  <Momentos onPlay={silenciarFondo} />
 
                   {/* Channel Link and Streaming Platforms Links */}
                   <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
@@ -186,18 +171,13 @@ function App() {
               <div className="container">
                   <h2 className="section-title">Servicios & Booking</h2>
                   <ul className="repertoire-list">
-                      <li>
-                          <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--accent)', marginBottom: '1rem', fontSize: '1.5rem' }}>Eventos Privados</h3>
-                          <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>Sesiones acústicas exclusivas para terrazas, inauguraciones y eventos VIP.</p>
-                      </li>
-                      <li>
-                          <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--accent)', marginBottom: '1rem', fontSize: '1.5rem' }}>Clases Privadas</h3>
-                          <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>Aprende guitarra y composición con un cantautor y músico de sesión. (Presencial/Online)</p>
-                      </li>
-                      <li>
-                          <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--accent)', marginBottom: '1rem', fontSize: '1.5rem' }}>Producción</h3>
-                          <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)' }}>Grabación de guitarras y arreglos para proyectos musicales y de estudio.</p>
-                      </li>
+                      {SERVICIOS.map(({ titulo, texto, boton, mensaje }) => (
+                          <li key={titulo}>
+                              <h3>{titulo}</h3>
+                              <p>{texto}</p>
+                              <a className="card-cta" href={whatsapp(mensaje)} target="_blank" rel="noreferrer" data-track={`servicio: ${titulo}`}>{boton} →</a>
+                          </li>
+                      ))}
                   </ul>
               </div>
           </section>
@@ -205,8 +185,9 @@ function App() {
           <section className="cta-section">
               <div className="container">
                   <h2 className="section-title">Conecta</h2>
+                  <p className="cta-hook">¿Tienes un evento en mente? <strong>Hagamos que suene.</strong></p>
                   <div className="cta-buttons" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem' }}>
-                      <a href="https://wa.me/573174937982?text=Hola%20Eddy,%20vengo%20de%20tu%20web%20y%20me%20interesa%20contactarte%20para..." target="_blank" rel="noreferrer" className="btn btn-primary">Contratación</a>
+                      <a href="https://wa.me/573174937982?text=Hola%20Eddy,%20vengo%20de%20tu%20web%20y%20me%20interesa%20contactarte%20para..." target="_blank" rel="noreferrer" className="btn btn-primary btn-glow">Contratación</a>
                       <a href="mailto:eddycamusic1@gmail.com" target="_blank" rel="noreferrer" className="btn btn-secondary">Email</a>
                   </div>
 
@@ -236,29 +217,27 @@ function App() {
           </section>
       </main>
 
-      <footer className="footer" style={{ padding: '4rem 0 3rem 0', textAlign: 'center', position: 'relative', zIndex: 1 }}>
+      <footer className="footer">
           <div className="container">
-              <div style={{ marginBottom: '2rem' }}>
-                  <p style={{ fontSize: '1.2rem', fontFamily: 'var(--font-sans)', fontStyle: 'normal', fontWeight: 300, color: 'var(--text-secondary)', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
-                      Diseñado por <a href="https://danisid.com" target="_blank" rel="noreferrer" className="neon-text-link">danisid.com</a> <span style={{ opacity: 0.5, margin: '0 0.5rem' }}>|</span> <a href="https://maison-quintessence.netlify.app/" target="_blank" rel="noreferrer" className="neon-text-link">Maison Quintessence</a>
+              <div className="credito">
+                  <p className="credito-kicker">¿Quieres una web así para tu proyecto?</p>
+                  <p className="credito-firma">
+                      Diseñado por <a href="https://danisid.com" target="_blank" rel="noreferrer" className="credito-marca">danisid.com</a>
+                      <span className="credito-sep" aria-hidden="true">|</span>
+                      <a href="https://maison-quintessence.netlify.app/" target="_blank" rel="noreferrer" className="neon-text-link">Maison Quintessence</a>
                   </p>
-                  <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                      <a href="https://wa.me/34641868620?text=Hola,%20vengo%20de%20ver%20el%20portafolio%20de%20Eddy%20Castaño%20y%20me%20gustaría%20cotizar%20un%20proyecto%20web." target="_blank" rel="noreferrer" className="neon-text-link" style={{ display: 'inline-flex', alignItems: 'center', marginTop: '0.5rem', padding: '0.4rem 1.2rem', border: '1px solid rgba(229, 142, 38, 0.4)', borderRadius: '50px', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', fontFamily: 'var(--font-sans)', color: 'var(--accent)' }}>
-                          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}>
-                              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                          </svg>
+                  <div className="credito-botones">
+                      <a href="https://wa.me/34641868620?text=Hola,%20vengo%20de%20ver%20el%20portafolio%20de%20Eddy%20Castaño%20y%20me%20gustaría%20cotizar%20un%20proyecto%20web." target="_blank" rel="noreferrer" className="credito-btn credito-btn-wa" data-track="credito: whatsapp">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" /></svg>
                           WhatsApp
                       </a>
-                      <a href="mailto:garciadanielsid@gmail.com?subject=Cotización%20Proyecto%20Web" target="_blank" rel="noreferrer" className="neon-text-link" style={{ display: 'inline-flex', alignItems: 'center', marginTop: '0.5rem', padding: '0.4rem 1.2rem', border: '1px solid rgba(229, 142, 38, 0.4)', borderRadius: '50px', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em', fontFamily: 'var(--font-sans)', color: 'var(--accent)' }}>
-                          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}>
-                              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                              <polyline points="22,6 12,13 2,6"></polyline>
-                          </svg>
+                      <a href="mailto:garciadanielsid@gmail.com?subject=Cotización%20Proyecto%20Web" target="_blank" rel="noreferrer" className="credito-btn" data-track="credito: email">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
                           Email
                       </a>
                   </div>
               </div>
-              <p style={{ fontSize: '0.8rem', color: 'rgba(166, 159, 176, 0.4)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.1em' }}>&copy; {new Date().getFullYear()} Eddy Castaño</p>
+              <p className="copyright">&copy; {new Date().getFullYear()} Eddy Castaño</p>
           </div>
       </footer>
     </>

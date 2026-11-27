@@ -22,3 +22,8 @@
 - [ ] Limpieza: ESLint, `react-player` sin uso, versión de React en README
 - [ ] Próximos conciertos, contratación en "Servicios", dossier PDF, fotos en directo
 - [ ] Confirmar con Eddy PayPal, DolarApp, IBAN y perfiles sin el número antiguo
+
+## Ideas para próximas entregas (2026-11-27)
+- Afinar la sensación musical según comentarios de Eddy (ritmo, brillo, destello).
+- Actualizar la tarjeta del EP cuando salga "No Queda Nada" y añadirlo a la galería.
+- Ir recogiendo cambios sutiles a partir de lo que Eddy vaya pidiendo.

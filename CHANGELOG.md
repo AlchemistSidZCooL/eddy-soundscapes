@@ -2,6 +2,43 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.7.0] - 2026-11-27 (publicado)
+
+### Idea de diseño
+La web "entra como una canción": primero el nombre, nota a nota; después se traza una línea y luego aparecen el oficio y los botones. Entrada pausada y elegante para el nombre; *groove* en los detalles y el hover, inspirado en la mezcla de rock, pop, funk y formato acústico que describe la biografía. Se mantienen la estética ámbar y oscura y el vídeo de fondo.
+
+### Añadido (Added)
+- **Portada animada (unos 3 segundos):** el nombre aparece despacio, palabra a palabra, subiendo levemente mientras se cierra el espaciado, como un título de cine (se descartaron la entrada letra a letra con rebote y el destello de color periódico); línea recta que se traza y un destello la recorre (se descartó la cuerda que vibraba); foco que sigue al ratón; luces magenta y cian; redes en círculos con onda expansiva; botón del videoclip más sutil (cristal con punto rojo, sin brillo intermitente) y botón de contacto.
+- **Hover musical:** ondas de sonido bajo los enlaces, destello y rebote en botones, ecos en el botón de reproducir.
+- **Sonido:** iconos nuevos de pausa y sonido, ecualizador cuando suena burbuja "Toca aquí para escucharme" y burbujas al pasar el ratón por pausa y sonido.
+- **Ganchos y llamadas a la acción:** cifras (25+ años, 3 países, 4 formatos), palabras clave destacadas, botones "Contratar a Eddy" y "Escuchar su música", tarjeta del nuevo EP, un botón de WhatsApp por servicio y frase en "Conecta".
+- **Animaciones de scroll:** entrada en cascada, línea bajo los títulos, subrayado de palabras clave y barra de progreso (en navegadores compatibles).
+
+### Cambiado (Changed)
+- **Biografía:** nuevo texto entregado por Eddy; se muestran tres párrafos y "Leer la historia completa". En móvil la foto va antes del texto.
+- **Legibilidad:** texto más claro y con sombra sobre el vídeo de fondo.
+
+- **Pie:** crédito "Diseñado por danisid.com" destacado en una tarjeta, con botones de WhatsApp y Email.
+
+### Añadido (Added) — estética de "No Queda Nada"
+- **Sección de lanzamiento "No Queda Nada · Muy pronto"** tras la portada: título cromado en cursiva con luces cian y naranja (inspirado en la portada del sencillo), destello animado, estreno previsto para finales de 2026, dos reels de Instagram (22 y 24 de noviembre) y botones a Spotify e Instagram.
+- **Momentos:** fila deslizable con 8 vídeos verticales recientes (YouTube Shorts); el reproductor solo carga al pulsar. Enlaces a TikTok e Instagram.
+- **Portada:** el nombre usa la tipografía Exo 2 en cursiva; las barras toman un tono de cian a naranja de izquierda a derecha y terminan en blanco cromado con halo de color. La línea bajo el nombre pasa a cian, blanco y naranja.
+
+### En prueba (sin decidir)
+- **Título principal, tres estilos que se turnan cada 8,5 s** (sin etiqueta) para elegir uno. Los tres comparten la entrada sincopada letra a letra, un patrón propio por letra, el tono de cian a naranja de izquierda a derecha y el mismo golpe final en que todas las letras pasan a blanco al unísono:
+  - *Barras:* 12 franjas verticales finas por letra que suben y bajan como un ecualizador.
+  - *Espectro:* columnas de LED de un analizador de espectro que suben a saltos.
+  - *Cuerdas:* 12 cuerdas horizontales por letra que entran pulsadas desde los lados, alternando, y vibran hasta quedarse quietas.
+- Al pasar el ratón, la letra se vuelve a formar.
+- Descartadas tras verlas: las primeras versiones de *Trazo*, *Espectro* y *Cuerdas* (demasiado básicas).
+
+### Añadido (Added) — Momentos
+- Pestañas **YouTube Shorts / TikTok**: 12 vídeos recientes de TikTok con el reproductor oficial, que carga solo al pulsar. Sus miniaturas se guardan en `public/momentos/` porque las de TikTok caducan.
+
+### Accesibilidad
+- Con "reducir movimiento" activado se desactivan las animaciones.
+
 ## [1.6.0] - 2026-11-26
 
 ### Añadido (Added)
